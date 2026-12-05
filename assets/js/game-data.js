@@ -1,0 +1,70 @@
+/*
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+*/
+// Kirpi Runner data: balance values and pixel sprites (no game logic here).
+// Tweak difficulty in KIRPI_RUNNER_CFG; sprites are drawn as text rows.
+'use strict';
+
+// Balance values (all per 60 FPS frame)
+const KIRPI_RUNNER_CFG = {
+    gravity: 0.26,
+    jumpVelocity: -4.6,
+    jumpCut: -1.6,        // releasing early cuts the jump: tap = small hop
+    jumpBuffer: 7,        // a press shortly before landing still counts
+    startSpeed: 2.6,
+    maxSpeed: 6,
+    accel: 0.0008,
+    droneFrom: 150,       // score where flying drones start
+    appleChance: 0.35,
+    applePoints: 10,
+    deathDelay: 55,       // frames before the game over screen shows up
+};
+
+const KIRPI_RUNNER_SPRITES = (() => {
+    // Sprites: '#' main color, 's' second color, '.' empty
+    const KIRPI_BODY = [
+        '.....######....',
+        '...##########..',
+        '..############.',
+        '.##############',
+        '###############',
+        '##############.',
+        '.############..',
+    ];
+    const KIRPI_LEGS = [
+        '..###...###....',
+        '.###.....###...',
+    ];
+    // The site's kirpi looks left; in the game it runs right, so mirror it
+    const mirror = rows => rows.map(r => [...r].reverse().join(''));
+    const KIRPI_RIGHT = mirror(KIRPI_BODY);
+    const KIRPI_LEGS_RIGHT = mirror(KIRPI_LEGS);
+    const EYE_X = 12;
+
+    const BUG = [
+        '..#..#..',
+        '.######.',
+        '########',
+        '#.####.#',
+        '.######.',
+        '#.#..#.#',
+    ];
+    const TOWER = [
+        '.###.', '#####', '#.#.#', '#####', '#####', '#.#.#',
+        '#####', '#####', '#.#.#', '#####', '#####', '#####',
+    ];
+    const DRONE = [
+        ['##......##', '.########.', '..##ss##..', '...#..#...'],
+        ['.##....##.', '.########.', '..##ss##..', '...#..#...'],
+    ];
+    const APPLE = ['...s.', '..s..', '.###.', '#####', '#####', '.###.'];
+
+    return {
+        KIRPI_RIGHT, KIRPI_LEGS_RIGHT, EYE_X,
+        BUG, TOWER, DRONE, APPLE,
+        bodyRows: KIRPI_BODY.length,
+    };
+})();

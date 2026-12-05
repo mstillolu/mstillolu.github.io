@@ -29,8 +29,11 @@ http.createServer((req, res) => {
     }
     fs.readFile(file, (err, data) => {
         if (err) {
-            res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-            return res.end('404');
+            // Like GitHub Pages: serve the site's 404.html for missing paths
+            return fs.readFile(path.join(root, '404.html'), (e404, page) => {
+                res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+                res.end(e404 ? '404' : page);
+            });
         }
         res.writeHead(200, {
             'Content-Type': types[path.extname(file)] || 'application/octet-stream',

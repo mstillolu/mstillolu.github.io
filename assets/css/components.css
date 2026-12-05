@@ -1,0 +1,176 @@
+/*
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+*/
+
+/* =========================================================
+   Detection frame: corner brackets like an object detector
+   ========================================================= */
+.detect {
+  --corner: var(--vision);
+  --corner-size: 14px;
+  position: relative;
+  background:
+    linear-gradient(var(--corner), var(--corner)) top left / var(--corner-size) 2px no-repeat,
+    linear-gradient(var(--corner), var(--corner)) top left / 2px var(--corner-size) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) top right / var(--corner-size) 2px no-repeat,
+    linear-gradient(var(--corner), var(--corner)) top right / 2px var(--corner-size) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) bottom left / var(--corner-size) 2px no-repeat,
+    linear-gradient(var(--corner), var(--corner)) bottom left / 2px var(--corner-size) no-repeat,
+    linear-gradient(var(--corner), var(--corner)) bottom right / var(--corner-size) 2px no-repeat,
+    linear-gradient(var(--corner), var(--corner)) bottom right / 2px var(--corner-size) no-repeat,
+    var(--surface);
+}
+
+.detect-label {
+  position: absolute;
+  top: -0.7rem;
+  left: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  background: var(--vision);
+  color: var(--vision-ink);
+  padding: 0.05rem 0.45rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Kirpi mascot
+   ========================================================= */
+.kirpi-svg {
+  fill: var(--accent);
+}
+
+.dynamic-kirpi {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: kirpi-jump 0.9s ease-out forwards;
+  z-index: 10000;
+}
+
+@keyframes kirpi-jump {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -150%) scale(1.15) rotate(15deg); opacity: 0; }
+}
+
+/* =========================================================
+   Panels (about / projects sections)
+   ========================================================= */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.section-label::before {
+  content: '// ';
+  color: var(--accent);
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 0.6rem 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line);
+  transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.btn-pixel:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-pixel.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 3px 0 #00a85a;
+}
+
+.btn-pixel.primary:hover {
+  color: var(--accent-ink);
+  filter: brightness(1.08);
+}
+
+.btn-pixel.ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Load error + 404 page
+   ========================================================= */
+.load-error {
+  font-family: var(--font-mono);
+  color: var(--danger);
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.notfound {
+  gap: 1.25rem;
+}
+
+.notfound-kirpi {
+  position: relative;
+  display: inline-block;
+  padding: 0.75rem;
+  border: 2px dashed var(--danger);
+  opacity: 0.85;
+}
+
+.notfound-kirpi .kirpi-svg {
+  display: block;
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.notfound-kirpi .detect-label {
+  position: absolute;
+  top: auto;
+  left: -2px;
+  bottom: 100%;
+  background: var(--danger);
+}
+
+.notfound p {
+  color: var(--muted);
+  margin: 0;
+}

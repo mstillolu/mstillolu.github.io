@@ -1,40 +1,67 @@
 <!DOCTYPE html>
+<!--
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+-->
 <html lang="tr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mstillolu | Projeler</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="Sırrı'nın mobil oyunları ve uygulamaları: Google Play ve App Store linkleri.">
+    <meta name="theme-color" content="#0b0d10">
+    <link rel="canonical" href="https://mstillolu.github.io/projects.html">
+
+    <!-- Link preview (WhatsApp, LinkedIn, X, Discord...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="mstillolu">
+    <meta property="og:title" content="mstillolu | Projeler">
+    <meta property="og:description" content="Sırrı'nın mobil oyunları ve uygulamaları: Google Play ve App Store linkleri.">
+    <meta property="og:url" content="https://mstillolu.github.io/projects.html">
+    <meta property="og:image" content="https://mstillolu.github.io/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Piksel kirpi, mstillolu">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Pixelify+Sans:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/layout.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/components.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/projects.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261206">
+    <script src="assets/js/core.js?v=20261206" defer></script>
+    <script src="assets/js/i18n.js?v=20261206" defer></script>
+    <script src="assets/js/layout.js?v=20261206" defer></script>
+    <script src="assets/js/render.js?v=20261206" defer></script>
+    <script src="assets/js/main.js?v=20261206" defer></script>
 </head>
 
 <body class="d-flex flex-column min-vh-100" data-page="projects">
 
     <div id="site-nav"></div>
 
-    <!-- Main Content -->
-    <main class="container py-5 mt-4 flex-grow-1">
-        <header class="mb-5 text-center">
-            <h1 class="display-5 terminal-cursor glow-text" lang="en">> ls ./projects</h1>
-            <p style="opacity:0.8;">
-                <a href="https://play.google.com/store/apps/developer?id=Maiko+Dev&amp;hl=tr" target="_blank"
-                    rel="noopener" class="custom-link" data-i18n-title="projects.store">Maiko Dev ↗</a>
-            </p>
+    <main class="container py-5 flex-grow-1">
+        <header class="page-header">
+            <p class="eyebrow" data-i18n="projects.path">~/projeler</p>
+            <h1 data-i18n="projects.heading">Projeler</h1>
+            <!-- Developer store pages, filled from cv.json "developer" -->
+            <div id="developer-stores" class="dev-stores"></div>
         </header>
 
-        <section id="projects" class="pixel-section">
-            <div class="row" id="project-container"></div>
-        </section>
+        <section id="project-container" class="project-grid"></section>
     </main>
 
     <footer id="contact"></footer>
-
-    <script src="script.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,180 @@
+/*
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+*/
+
+
+/* =========================================================
+   Profile tree
+   ========================================================= */
+.cyber-skill-tree,
+.cyber-skill-tree ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.cyber-skill-tree ul {
+  margin-left: 1.6rem;
+  padding-top: 6px;
+}
+
+.cyber-skill-tree li {
+  position: relative;
+  padding-left: 1.8rem;
+  margin: 12px 0;
+}
+
+.cyber-skill-tree li::before,
+.cyber-skill-tree li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.cyber-skill-tree li::before {
+  border-top: 1px solid var(--line-strong);
+  top: 1.3rem;
+  width: 1.4rem;
+}
+
+.cyber-skill-tree li::after {
+  border-left: 1px solid var(--line-strong);
+  height: calc(100% + 12px);
+  top: -12px;
+}
+
+.cyber-skill-tree li:last-child::after {
+  height: calc(1.3rem + 12px);
+}
+
+.cyber-skill-tree > li::before,
+.cyber-skill-tree > li::after {
+  display: none;
+}
+
+.cyber-skill-tree > li {
+  padding-left: 0;
+}
+
+.tree-node-box {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  position: relative;
+  z-index: 2;
+  transition: border-color 0.15s;
+}
+
+.tree-node-box:hover {
+  border-color: var(--accent);
+}
+
+.root-box {
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  border-color: var(--accent);
+}
+
+.cat-box {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vision);
+  border-color: rgba(56, 214, 255, 0.35);
+}
+
+.tree-node-text {
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Unlocked items (skills)
+   ========================================================= */
+.unlock-intro {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.unlock-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.9rem;
+}
+
+.unlock-item {
+  --item-color: var(--accent);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--item-color);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+  animation: unlockIn 0.4s ease-out both;
+  animation-delay: var(--delay, 0ms);
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.unlock-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--item-color);
+}
+
+.unlock-item.type-language { --item-color: var(--accent); }
+.unlock-item.type-engine   { --item-color: var(--vision); }
+.unlock-item.type-tool     { --item-color: var(--gold); }
+.unlock-item.type-field    { --item-color: var(--pink); }
+.unlock-item.type-spoken   { --item-color: var(--violet); }
+
+.unlock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.unlock-icon {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--item-color);
+}
+
+.unlock-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--item-color);
+}
+
+.unlock-name {
+  font-family: var(--font-pixel);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.unlock-type {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+@keyframes unlockIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}

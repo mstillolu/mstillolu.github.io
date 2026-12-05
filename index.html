@@ -1,36 +1,81 @@
 <!DOCTYPE html>
+<!--
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+-->
 <html lang="tr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mstillolu</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="Mobil oyunlar geliştiren Sırrı'nın kişisel sitesi: oyunlar, projeler ve iletişim.">
+    <meta name="theme-color" content="#0b0d10">
+    <link rel="canonical" href="https://mstillolu.github.io/">
+
+    <!-- Link preview (WhatsApp, LinkedIn, X, Discord...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="mstillolu">
+    <meta property="og:title" content="mstillolu">
+    <meta property="og:description" content="Mobil oyunlar geliştiren Sırrı'nın kişisel sitesi: oyunlar, projeler ve iletişim.">
+    <meta property="og:url" content="https://mstillolu.github.io/">
+    <meta property="og:image" content="https://mstillolu.github.io/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Piksel kirpi, mstillolu">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Pixelify+Sans:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/layout.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/components.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/home.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/game.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261206">
+    <script src="assets/js/core.js?v=20261206" defer></script>
+    <script src="assets/js/i18n.js?v=20261206" defer></script>
+    <script src="assets/js/layout.js?v=20261206" defer></script>
+    <script src="assets/js/render.js?v=20261206" defer></script>
+    <script src="assets/js/game-data.js?v=20261206" defer></script>
+    <script src="assets/js/game.js?v=20261206" defer></script>
+    <script src="assets/js/main.js?v=20261206" defer></script>
 </head>
 
 <body class="d-flex flex-column min-vh-100" data-page="home">
 
     <div id="site-nav"></div>
 
-    <!-- Main Content -->
     <main class="container flex-grow-1 d-flex flex-column justify-content-center align-items-center text-center home">
-        <svg class="kirpi-svg holo-kirpi mb-3" viewBox="0 0 16 16" width="140" height="140"
-            shape-rendering="crispEdges" role="button" tabindex="0" data-i18n-aria="kirpi.aria">
-            <title data-i18n="kirpi.title">Tıkla ve Oyna!</title>
-            <path
-                d="M5 4h6v1H5zM3 5h10v1H3zM2 6h12v1H2zM1 7h14v1H1zM0 8h15v1H0zM0 9h14v1H0zM1 10h12v1H1zM2 11h3v1H2zM8 11h3v1H8z" />
-            <rect fill="#0A0A0A" x="2" y="8" width="1" height="1" />
-            <rect fill="var(--highlight-color)" x="0" y="9" width="1" height="1" />
-        </svg>
+
+        <!-- Hero: the kirpi gets "scanned" like an image, then detected -->
+        <div class="scan-frame detect">
+            <div class="kirpi-stage">
+                <svg class="kirpi-edge" viewBox="0 0 16 16" width="180" height="180" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM14 8h1v1h-1zM0 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1z" />
+                </svg>
+                <svg class="kirpi-svg holo-kirpi" viewBox="0 0 16 16" width="180" height="180"
+                    shape-rendering="crispEdges" role="button" tabindex="0" data-i18n-aria="kirpi.aria">
+                    <title data-i18n="kirpi.title">Tıkla ve Oyna!</title>
+                    <path
+                        d="M5 4h6v1H5zM3 5h10v1H3zM2 6h12v1H2zM1 7h14v1H1zM0 8h15v1H0zM0 9h14v1H0zM1 10h12v1H1zM2 11h3v1H2zM8 11h3v1H8z" />
+                    <rect fill="#0b0d10" x="2" y="8" width="1" height="1" />
+                </svg>
+                <div class="scanline" aria-hidden="true"></div>
+                <div class="kirpi-box" aria-hidden="true"><span class="detect-label" data-i18n="hero.label">kirpi · 0.99</span></div>
+            </div>
+        </div>
 
         <h1 id="welcome-text" class="welcome-text">&gt; Merhaba, ben SIRRI</h1>
 
-        <!-- Oyun açılış menüsü -->
+        <!-- Game-style start menu -->
         <nav class="start-menu" data-i18n-aria="menu.label">
             <ul>
                 <li><a class="menu-item" href="about.html" data-i18n="menu.profile">Profil</a></li>
@@ -38,13 +83,10 @@
                 <li><a class="menu-item" href="#contact" data-action="contact" data-i18n="menu.contact">İletişim</a></li>
                 <li><a class="menu-item" href="#play" data-action="play" data-i18n="menu.play">Oyna</a></li>
             </ul>
-            <p class="menu-hint" data-i18n="menu.hint">↑ ↓ seç · ENTER onayla</p>
         </nav>
     </main>
 
     <footer id="contact"></footer>
-
-    <script src="script.js"></script>
 </body>
 
 </html>

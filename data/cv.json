@@ -1,0 +1,158 @@
+{
+    "about": {
+        "tr": "Oyun geliştirmeyi seven, sürekli öğrenmeye odaklı bir geliştiriciyim. Donanım, görüntü işleme ve yapay zeka üzerine de deneysel projeler üretiyorum.",
+        "en": "A developer who loves building games, always focused on learning. I also build experimental projects in hardware, image processing and AI."
+    },
+    "skills": [
+        {
+            "name": "C#",
+            "type": "language"
+        },
+        {
+            "name": "C++",
+            "type": "language"
+        },
+        {
+            "name": "Kotlin",
+            "type": "language"
+        },
+        {
+            "name": "Python",
+            "type": "language"
+        },
+        {
+            "name": "Unity",
+            "type": "engine"
+        },
+        {
+            "name": "Flutter",
+            "type": "engine"
+        },
+        {
+            "name": "Firebase",
+            "type": "tool"
+        },
+        {
+            "name": "Android Studio",
+            "type": "tool"
+        },
+        {
+            "name": "Git/GitHub",
+            "type": "tool"
+        },
+        {
+            "name": {
+                "tr": "AI Agent Sistemleri",
+                "en": "AI Agent Systems"
+            },
+            "type": "field"
+        },
+        {
+            "name": {
+                "tr": "İngilizce",
+                "en": "English"
+            },
+            "type": "spoken"
+        }
+    ],
+    "education": {
+        "tr": "Sakarya Uygulamalı Bilimler Üniversitesi - Bilgisayar Mühendisliği",
+        "en": "Sakarya University of Applied Sciences - Computer Engineering"
+    },
+    "experience": [
+        {
+            "title": {
+                "tr": "Stajyer",
+                "en": "Intern"
+            },
+            "company": "Fuzzy Mobile Games"
+        },
+        {
+            "title": {
+                "tr": "Stajyer",
+                "en": "Intern"
+            },
+            "company": {
+                "tr": "Sakarya Uygulamalı Bilimler Üniversitesi - Bilgi İşlem Dairesi",
+                "en": "Sakarya University of Applied Sciences - IT Department"
+            }
+        }
+    ],
+    "developer": {
+        "name": "Maiko Dev",
+        "stores": {
+            "android": "https://play.google.com/store/apps/developer?id=Maiko+Dev&hl=tr",
+            "ios": ""
+        }
+    },
+    "projects": [
+        {
+            "title": "Kalpazan",
+            "icon": "",
+            "tags": [],
+            "stores": {
+                "android": "https://play.google.com/store/apps/details?id=com.maikodev.kalpazan&pcampaignid=web_share",
+                "ios": ""
+            },
+            "privacy": ""
+        },
+        {
+            "title": "Core Block Puzzle",
+            "icon": "",
+            "tags": [],
+            "stores": {
+                "android": "",
+                "ios": ""
+            },
+            "privacy": ""
+        },
+        {
+            "title": "Word Ops",
+            "icon": "",
+            "tags": [],
+            "stores": {
+                "android": "",
+                "ios": ""
+            },
+            "privacy": ""
+        },
+        {
+            "title": "Gem Mosaic",
+            "icon": "",
+            "tags": [],
+            "stores": {
+                "android": "",
+                "ios": ""
+            },
+            "privacy": ""
+        },
+        {
+            "title": "Milky Paws",
+            "icon": "",
+            "tags": [],
+            "stores": {
+                "android": "",
+                "ios": ""
+            },
+            "privacy": ""
+        },
+        {
+            "title": "Tasty Trip",
+            "icon": "",
+            "tags": [],
+            "stores": {
+                "android": "",
+                "ios": ""
+            },
+            "privacy": ""
+        }
+    ],
+    "contact": {
+        "email": {
+            "user": "mtillolu2005",
+            "domain": "gmail.com"
+        },
+        "github": "https://github.com/mstillolu",
+        "linkedin": "https://www.linkedin.com/in/muhammed-s%C4%B1rr%C4%B1-tillolu-592651317/"
+    }
+}

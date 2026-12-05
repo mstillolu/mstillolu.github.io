@@ -1,0 +1,65 @@
+/*
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+*/
+
+/* =========================================================
+   Small screens
+   ========================================================= */
+@media (max-width: 575.98px) {
+  .panel {
+    padding: 1.5rem 1rem;
+  }
+
+  .cyber-skill-tree ul {
+    margin-left: 0.6rem;
+  }
+
+  .cyber-skill-tree ul ul ul {
+    margin-left: 0.2rem;
+  }
+
+  .cyber-skill-tree li {
+    padding-left: 1.1rem;
+  }
+
+  .cyber-skill-tree li::before {
+    width: 0.8rem;
+  }
+
+  .tree-node-box {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .welcome-text {
+    font-size: 1.2rem;
+  }
+
+  .menu-item {
+    font-size: 1.3rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Reduced motion: show final states, skip animations
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

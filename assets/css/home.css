@@ -1,0 +1,184 @@
+/*
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+*/
+
+
+/* =========================================================
+   Home: scan + detection hero
+   ========================================================= */
+.home {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.scan-frame {
+  --corner: var(--accent);
+  --corner-size: 18px;
+  width: 232px;
+  height: 232px;
+  padding: 26px;
+  margin-bottom: 1.25rem;
+  background-color: transparent;
+}
+
+/* .detect paints the surface color last; keep the hero frame see-through */
+.scan-frame.detect {
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner));
+  background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+  background-size:
+    var(--corner-size) 2px, 2px var(--corner-size),
+    var(--corner-size) 2px, 2px var(--corner-size),
+    var(--corner-size) 2px, 2px var(--corner-size),
+    var(--corner-size) 2px, 2px var(--corner-size);
+  background-repeat: no-repeat;
+}
+
+.kirpi-stage {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  animation: stageFloat 4s ease-in-out 2.6s infinite;
+}
+
+.kirpi-stage svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Edge-detected version, visible until the scan passes */
+.kirpi-edge {
+  fill: var(--vision);
+  opacity: 0.9;
+}
+
+/* Filled version is revealed top-to-bottom by the scan line */
+.holo-kirpi {
+  cursor: pointer;
+  clip-path: inset(0 0 100% 0);
+  animation: revealFill 1.4s cubic-bezier(.4, 0, .2, 1) 0.3s forwards;
+  filter: drop-shadow(0 0 14px rgba(0, 255, 136, 0.35));
+}
+
+.holo-kirpi:focus-visible {
+  outline: 2px dashed var(--vision);
+  outline-offset: 8px;
+}
+
+.scanline {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  top: 0;
+  height: 2px;
+  background: var(--vision);
+  box-shadow: 0 0 12px 2px rgba(56, 214, 255, 0.6);
+  opacity: 0;
+  animation: scanMove 1.4s cubic-bezier(.4, 0, .2, 1) 0.3s forwards;
+  pointer-events: none;
+}
+
+/* Bounding box around the kirpi's pixels (rows 4-11 of 16) */
+.kirpi-box {
+  position: absolute;
+  left: -6px;
+  top: 39px;
+  width: 182px;
+  height: 102px;
+  border: 1.5px solid var(--vision);
+  opacity: 0;
+  animation: boxIn 0.35s ease-out 1.8s forwards;
+  pointer-events: none;
+}
+
+.kirpi-box .detect-label {
+  top: -1.45rem;
+  left: -1.5px;
+}
+
+@keyframes revealFill {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes scanMove {
+  0% { top: 0; opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes boxIn {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes stageFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.welcome-text {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  min-height: 2.4rem;
+  margin: 0 0 2rem;
+}
+
+/* Start menu */
+.start-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.menu-item {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.1rem 1rem 0.1rem 2.2rem;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.menu-item::before {
+  content: '▶';
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75em;
+  color: var(--accent);
+  opacity: 0;
+}
+
+.menu-item.selected,
+.menu-item:focus-visible {
+  color: var(--text);
+  transform: translateX(3px);
+  outline: none;
+}
+
+.menu-item.selected::before,
+.menu-item:focus-visible::before {
+  opacity: 1;
+  animation: blink 1s step-end infinite;
+}

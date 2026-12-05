@@ -1,46 +1,77 @@
 <!DOCTYPE html>
+<!--
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+-->
 <html lang="tr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mstillolu | Hakkımda</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="Sırrı hakkında: eğitim, deneyim ve kilidi açılan yetenekler.">
+    <meta name="theme-color" content="#0b0d10">
+    <link rel="canonical" href="https://mstillolu.github.io/about.html">
+
+    <!-- Link preview (WhatsApp, LinkedIn, X, Discord...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="mstillolu">
+    <meta property="og:title" content="mstillolu | Hakkımda">
+    <meta property="og:description" content="Sırrı hakkında: eğitim, deneyim ve kilidi açılan yetenekler.">
+    <meta property="og:url" content="https://mstillolu.github.io/about.html">
+    <meta property="og:image" content="https://mstillolu.github.io/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Piksel kirpi, mstillolu">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Pixelify+Sans:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/layout.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/components.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/about.css?v=20261206">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261206">
+    <script src="assets/js/core.js?v=20261206" defer></script>
+    <script src="assets/js/i18n.js?v=20261206" defer></script>
+    <script src="assets/js/layout.js?v=20261206" defer></script>
+    <script src="assets/js/render.js?v=20261206" defer></script>
+    <script src="assets/js/main.js?v=20261206" defer></script>
 </head>
 
 <body class="d-flex flex-column min-vh-100" data-page="about">
 
     <div id="site-nav"></div>
 
-    <!-- Main Content -->
-    <main class="container py-5 mt-4 flex-grow-1">
-        <header class="mb-5 text-center">
-            <h1 class="display-5 terminal-cursor glow-text" lang="en">> whoami</h1>
+    <main class="container py-5 flex-grow-1">
+        <header class="page-header">
+            <p class="eyebrow" data-i18n="about.path">~/hakkimda</p>
+            <h1 data-i18n="about.heading">Hakkımda</h1>
         </header>
 
-        <section id="about" class="pixel-section mb-5">
-            <h2 class="terminal-cursor mb-4" lang="en">> ./info.exe</h2>
-            <div id="about-container"></div>
+        <section id="about" class="panel">
+            <h2 class="section-label" data-i18n="about.info">bilgi</h2>
+            <div id="about-container" class="about-text mb-5"></div>
 
-            <h2 class="terminal-cursor mb-4 mt-5 pt-3" lang="en">> tree ./profile</h2>
+            <h2 class="section-label" data-i18n="about.profileLabel">profil</h2>
             <ul class="cyber-skill-tree" id="cyber-tree-root"></ul>
         </section>
 
-        <section id="unlocks" class="pixel-section mb-5">
-            <h2 class="terminal-cursor mb-3" lang="en">> ls ./unlocks</h2>
+        <section id="unlocks" class="panel">
+            <h2 class="section-label" data-i18n="about.unlocks">açılanlar</h2>
             <p id="unlock-intro" class="unlock-intro"></p>
             <ul class="unlock-grid" id="unlock-grid"></ul>
         </section>
     </main>
 
     <footer id="contact"></footer>
-
-    <script src="script.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,161 @@
+/*
+     ▄▄██████▄▄
+   ▄████████████▄
+  ██▄███████████▀
+   ▀███▀▀▀███▀▀
+*/
+
+
+/* =========================================================
+   Projects
+   ========================================================= */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem 1.25rem;
+  padding-top: 0.75rem;
+}
+
+.project-card {
+  border-radius: 2px;
+  padding: 1.4rem 1.25rem 1.2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: transform 0.15s;
+  animation: unlockIn 0.4s ease-out both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  --corner: var(--accent);
+}
+
+.project-card:hover .detect-label {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* App-icon style tile; real icons replace the sprite when "icon" is set in cv.json */
+.project-icon {
+  --icon-color: var(--accent);
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  padding: 8px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--icon-color) 26%, transparent), transparent 70%),
+    linear-gradient(160deg, #1a2028, #0d1014);
+  border: 1px solid color-mix(in srgb, var(--icon-color) 35%, var(--line));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.project-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--icon-color) 45%, transparent));
+}
+
+.project-icon.has-image {
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card:hover .project-icon {
+  transform: rotate(-4deg) scale(1.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 22px color-mix(in srgb, var(--icon-color) 40%, transparent);
+}
+
+.privacy-link {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line-strong);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+a.privacy-link:hover {
+  color: var(--vision);
+  border-color: var(--vision);
+}
+
+.privacy-link.is-empty {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.project-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.project-title {
+  font-size: 1.35rem;
+  margin: 0.1rem 0 0.6rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  padding: 0.05rem 0.45rem;
+}
+
+.store-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 0.4rem 0.75rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+  transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.store-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex: 0 0 auto;
+}
+
+.store-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}

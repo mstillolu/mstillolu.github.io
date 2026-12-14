@@ -90,6 +90,15 @@ function renderLayout() {
         });
         document.body.appendChild(btn);
     }
+
+    // Keyboard shortcut: M switches mascot theme outside inputs and mini-game
+    document.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || e.code !== 'KeyM') return;
+        if (window.kirpiGame && window.kirpiGame.isOpen()) return;
+        const target = e.target;
+        if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+        toggleMascot();
+    });
 }
 
 // ---------------------------------------------------------------------------
@@ -137,14 +146,29 @@ function syncMascotDom(animate = false) {
     updateFavicon(m);
 }
 
+let themeTransitionTimer;
 function setMascot(next, { animate = false } = {}) {
     const chosen = next === 'octopus' ? 'octopus' : 'kirpi';
+    if (animate && !prefersReducedMotion()) {
+        document.documentElement.classList.add('theme-transitioning');
+        clearTimeout(themeTransitionTimer);
+        themeTransitionTimer = setTimeout(() => {
+            document.documentElement.classList.remove('theme-transitioning');
+        }, 350);
+    }
     if (chosen === 'octopus') {
         document.documentElement.dataset.mascot = 'octopus';
     } else {
         delete document.documentElement.dataset.mascot;
     }
     try { localStorage.setItem('mascot', chosen); } catch (e) { /* ignore */ }
+    if (window.location.search) {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('mode')) {
+            url.searchParams.set('mode', chosen);
+            window.history.replaceState(null, '', url);
+        }
+    }
     syncMascotDom(animate);
     applyStaticI18n();
     logMascotSignature(chosen);

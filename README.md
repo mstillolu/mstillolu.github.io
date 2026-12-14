@@ -9,6 +9,11 @@
 
 Kişisel site: oyunlar, projeler ve iletişim. Düz HTML + CSS + JS, derleme adımı yok; GitHub Pages doğrudan yayınlar.
 
+## Özellikler
+
+- **Çift maskot teması (Kirpi ↔ Ahtapot):** Sol alttaki butonla veya `M` tuşuyla yeşil Kirpi ve derin deniz laciverti Ahtapot görünümleri arasında geçiş yapılır; mini oyun (`Kirpi Koşusu` / `Ahtapot Dalışı`), ikonlar ve favicon da birlikte değişir.
+- **Paylaşılabilir tema linki:** `?mode=octopus` (veya `?mode=kirpi`) parametresiyle site istenen maskot temasında açılabilir.
+
 ## Klasör düzeni
 
 ```

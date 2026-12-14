@@ -13,6 +13,10 @@ const KIRPI_RUNNER_CFG = {
     gravity: 0.26,
     jumpVelocity: -4.6,
     jumpCut: -1.6,        // releasing early cuts the jump: tap = small hop
+    octoGravity: 0.20,    // floatier underwater arc in octopus mode
+    octoJumpVelocity: -4.0,
+    octoJumpCut: -1.3,
+    octoInkVelocity: -3.4,// mid-air ink boost in octopus mode
     jumpBuffer: 7,        // a press shortly before landing still counts
     startSpeed: 2.6,
     maxSpeed: 6,

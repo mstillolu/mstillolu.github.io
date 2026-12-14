@@ -69,6 +69,19 @@ html[data-mascot="octopus"] {
   --footer-flash: rgba(91, 155, 255, 0.16);
 }
 
+html.theme-transitioning body,
+html.theme-transitioning .navbar,
+html.theme-transitioning footer,
+html.theme-transitioning .panel,
+html.theme-transitioning .project-card,
+html.theme-transitioning .unlock-item,
+html.theme-transitioning .tree-node-box,
+html.theme-transitioning .btn-pixel,
+html.theme-transitioning .store-btn,
+html.theme-transitioning .mascot-toggle {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
 /* =========================================================
    Reset + layout utilities (replaces Bootstrap)
    ========================================================= */

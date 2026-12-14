@@ -139,7 +139,7 @@ const KirpiRunner = (() => {
         deathT = 0;
         shakeT = 0;
         nextMilestone = 100;
-        kirpi = { x: 36, y: GROUND - 16, w: 30, h: 16, vy: 0, onGround: true, squash: 0 };
+        kirpi = { x: 36, y: GROUND - 16, w: 30, h: 16, vy: 0, onGround: true, squash: 0, airJumps: isOctopus() ? 1 : 0 };
         entities = [];
         particles = [];
         popups = [];
@@ -181,6 +181,12 @@ const KirpiRunner = (() => {
         }
     }
 
+    function physics() {
+        return isOctopus()
+            ? { gravity: CFG.octoGravity, jumpVelocity: CFG.octoJumpVelocity, jumpCut: CFG.octoJumpCut }
+            : { gravity: CFG.gravity, jumpVelocity: CFG.jumpVelocity, jumpCut: CFG.jumpCut };
+    }
+
     // -----------------------------------------------------------------------
     // Input
     // -----------------------------------------------------------------------
@@ -189,20 +195,33 @@ const KirpiRunner = (() => {
         if (state === 'ready') return startGame();
         if (state !== 'play') return;
         if (kirpi.onGround) jump();
+        else if (isOctopus() && kirpi.airJumps > 0) inkBoost();
         else bufferT = CFG.jumpBuffer;
     }
 
     function release() {
         holding = false;
-        if (state === 'play' && kirpi.vy < CFG.jumpCut) kirpi.vy = CFG.jumpCut;
+        const cut = physics().jumpCut;
+        if (state === 'play' && kirpi.vy < cut) kirpi.vy = cut;
     }
 
     function jump() {
-        kirpi.vy = CFG.jumpVelocity;
+        const octo = isOctopus();
+        kirpi.vy = physics().jumpVelocity;
         kirpi.onGround = false;
         kirpi.squash = -4; // stretch upward
+        kirpi.airJumps = octo ? 1 : 0;
         bufferT = 0;
-        burst(kirpi.x + 8, GROUND, colors.muted, 4, 0.8);
+        burst(kirpi.x + 8, GROUND, octo ? colors.vision : colors.muted, 4, 0.8);
+    }
+
+    function inkBoost() {
+        kirpi.vy = CFG.octoInkVelocity;
+        kirpi.airJumps = 0;
+        kirpi.squash = -4;
+        bufferT = 0;
+        burst(kirpi.x + 12, kirpi.y + kirpi.h, colors.mascotBody, 8, 1.3);
+        burst(kirpi.x + 12, kirpi.y + kirpi.h, colors.vision, 5, 1.0);
     }
 
     // -----------------------------------------------------------------------
@@ -267,16 +286,21 @@ const KirpiRunner = (() => {
         distance += speed * dt;
         score += speed * dt * 0.1;
 
-        // Kirpi physics
+        // Kirpi / Octopus physics
         if (!kirpi.onGround) {
-            kirpi.vy += CFG.gravity * dt;
+            kirpi.vy += physics().gravity * dt;
             kirpi.y += kirpi.vy * dt;
+            if (kirpi.y < 10) {
+                kirpi.y = 10;
+                if (kirpi.vy < 0) kirpi.vy = 0;
+            }
             if (kirpi.y >= GROUND - kirpi.h) {
                 kirpi.y = GROUND - kirpi.h;
                 kirpi.vy = 0;
                 kirpi.onGround = true;
                 kirpi.squash = 4; // squash on landing
-                burst(kirpi.x + 15, GROUND, colors.muted, 6, 1);
+                kirpi.airJumps = octo ? 1 : 0;
+                burst(kirpi.x + 15, GROUND, octo ? colors.vision : colors.muted, 6, 1);
                 if (bufferT > 0) jump();
             }
         }

@@ -1,8 +1,10 @@
 /*
-     ▄▄██████▄▄
-   ▄████████████▄
-  ██▄███████████▀
-   ▀███▀▀▀███▀▀
+                      ▄▄██████▄▄
+                     ████████████
+   ▄▄██████▄▄        ███ ████ ███
+ ▄████████████▄       ██████████
+██▄███████████▀     ▄█▀ ██  ██ ▀█▄
+ ▀███▀▀▀███▀▀      ▀▀   ▀    ▀   ▀▀
 */
 // Shared helpers: mascot registry, store buttons and procedural pixel icons.
 
@@ -44,7 +46,8 @@ const MASCOTS = {
 };
 
 function getMascot() {
-    if (document.documentElement.dataset.mascot === 'octopus') return 'octopus';
+    const ds = document.documentElement.dataset.mascot;
+    if (ds === 'octopus' || ds === 'kirpi') return ds;
     try {
         if (localStorage.getItem('mascot') === 'octopus') return 'octopus';
     } catch (e) { /* storage may be blocked */ }

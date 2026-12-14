@@ -1,8 +1,10 @@
 /*
-     ▄▄██████▄▄
-   ▄████████████▄
-  ██▄███████████▀
-   ▀███▀▀▀███▀▀
+                      ▄▄██████▄▄
+                     ████████████
+   ▄▄██████▄▄        ███ ████ ███
+ ▄████████████▄       ██████████
+██▄███████████▀     ▄█▀ ██  ██ ▀█▄
+ ▀███▀▀▀███▀▀      ▀▀   ▀    ▀   ▀▀
 */
 // Kirpi Runner: a tiny pixel-art canvas runner opened from the home page kirpi.
 // Uses t() and applyStaticI18n() from i18n.js, data from game-data.js.
@@ -663,6 +665,13 @@ const KirpiRunner = (() => {
         document.getElementById('start-btn').addEventListener('click', startGame);
         document.getElementById('restart-btn').addEventListener('click', startGame);
         overlay.querySelectorAll('.close-game-btn').forEach(btn => btn.addEventListener('click', close));
+
+        let backdropDown = false;
+        overlay.addEventListener('pointerdown', (e) => { backdropDown = (e.target === overlay); });
+        overlay.addEventListener('click', (e) => {
+            if (backdropDown && e.target === overlay) close();
+            backdropDown = false;
+        });
 
         // Pointer: press = jump, hold = higher jump (buttons keep their own clicks)
         const container = document.getElementById('kirpi-minigame-container');

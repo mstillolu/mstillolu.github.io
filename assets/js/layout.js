@@ -1,8 +1,10 @@
 /*
-     ▄▄██████▄▄
-   ▄████████████▄
-  ██▄███████████▀
-   ▀███▀▀▀███▀▀
+                      ▄▄██████▄▄
+                     ████████████
+   ▄▄██████▄▄        ███ ████ ███
+ ▄████████████▄       ██████████
+██▄███████████▀     ▄█▀ ██  ██ ▀█▄
+ ▀███▀▀▀███▀▀      ▀▀   ▀    ▀   ▀▀
 */
 // Shared navbar and footer, plus the home page typewriter.
 
@@ -121,7 +123,9 @@ function syncMascotDom(animate = false) {
 
     document.querySelectorAll('.brand-mascot').forEach(el => { el.innerHTML = mascotSvg(26, '', m); });
     document.querySelectorAll('.footer-mascot-btn').forEach(btn => {
-        btn.classList.toggle('is-active', btn.dataset.setMascot === m);
+        const active = btn.dataset.setMascot === m;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
     });
 
     const toggleBtn = document.getElementById('mascot-toggle');
@@ -168,11 +172,7 @@ function setMascot(next, { animate = false } = {}) {
             document.documentElement.classList.remove('theme-transitioning');
         }, 350);
     }
-    if (chosen === 'octopus') {
-        document.documentElement.dataset.mascot = 'octopus';
-    } else {
-        delete document.documentElement.dataset.mascot;
-    }
+    document.documentElement.dataset.mascot = chosen;
     try { localStorage.setItem('mascot', chosen); } catch (e) { /* ignore */ }
     if (window.location.search) {
         const url = new URL(window.location.href);

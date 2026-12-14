@@ -1,8 +1,10 @@
 /*
-     ▄▄██████▄▄
-   ▄████████████▄
-  ██▄███████████▀
-   ▀███▀▀▀███▀▀
+                      ▄▄██████▄▄
+                     ████████████
+   ▄▄██████▄▄        ███ ████ ███
+ ▄████████████▄       ██████████
+██▄███████████▀     ▄█▀ ██  ██ ▀█▄
+ ▀███▀▀▀███▀▀      ▀▀   ▀    ▀   ▀▀
 */
 // Kirpi Runner data: balance values and pixel sprites (no game logic here).
 // Tweak difficulty in KIRPI_RUNNER_CFG; sprites are drawn as text rows.

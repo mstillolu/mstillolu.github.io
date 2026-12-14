@@ -20,10 +20,16 @@ const types = {
 };
 
 http.createServer((req, res) => {
-    let p = decodeURIComponent(req.url.split('?')[0]);
+    let p;
+    try {
+        p = decodeURIComponent(req.url.split('?')[0]);
+    } catch (e) {
+        res.writeHead(400);
+        return res.end('Bad Request');
+    }
     if (p.endsWith('/')) p += 'index.html';
-    const file = path.join(root, p);
-    if (!file.startsWith(root)) {
+    const file = path.resolve(root, '.' + p);
+    if (file !== root && !file.startsWith(root + path.sep)) {
         res.writeHead(403);
         return res.end();
     }

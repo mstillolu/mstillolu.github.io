@@ -68,11 +68,16 @@
   50% { color: var(--accent); }
 }
 
+@keyframes bestFlash {
+  0%, 100% { color: var(--gold); }
+  50% { color: var(--text); }
+}
+
 .game-newbest {
   margin: 0;
   font-family: var(--font-pixel, inherit);
   color: var(--gold);
-  animation: scoreFlash 0.5s steps(2) infinite;
+  animation: bestFlash 0.5s steps(2) infinite;
 }
 
 .game-screen {

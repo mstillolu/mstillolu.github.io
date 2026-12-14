@@ -16,17 +16,18 @@ function renderCv(data) {
     const footerContact = document.getElementById('footer-contact');
     if (footerContact && data.contact) {
         const email = getEmail(data.contact.email);
+        const safeEmail = escapeHtml(email);
         footerContact.innerHTML = `
-            ${email ? `<a href="mailto:${email}" class="btn-pixel">${email}</a>` : ''}
-            ${data.contact.github ? `<a href="${data.contact.github}" target="_blank" rel="noopener" class="btn-pixel">GitHub</a>` : ''}
-            ${data.contact.linkedin ? `<a href="${data.contact.linkedin}" target="_blank" rel="noopener" class="btn-pixel">LinkedIn</a>` : ''}
+            ${email ? `<a href="mailto:${safeEmail}" class="btn-pixel">${safeEmail}</a>` : ''}
+            ${data.contact.github ? `<a href="${escapeHtml(data.contact.github)}" target="_blank" rel="noopener" class="btn-pixel">GitHub</a>` : ''}
+            ${data.contact.linkedin ? `<a href="${escapeHtml(data.contact.linkedin)}" target="_blank" rel="noopener" class="btn-pixel">LinkedIn</a>` : ''}
         `;
     }
 
     // About text (about.html)
     const aboutContainer = document.getElementById('about-container');
     if (aboutContainer && data.about) {
-        aboutContainer.innerHTML = `<p>${L(data.about)}</p>`;
+        aboutContainer.innerHTML = `<p>${escapeHtml(L(data.about))}</p>`;
     }
 
     // Education + experience tree (about.html)
@@ -36,29 +37,29 @@ function renderCv(data) {
 
         const eduHtml = eduList.map(edu => {
             const date = L(edu.date);
-            return `<li><div class="tree-node-box">${L(edu.school)}${date ? ` · ${date}` : ''}</div></li>`;
+            return `<li><div class="tree-node-box">${escapeHtml(L(edu.school))}${date ? ` · ${escapeHtml(date)}` : ''}</div></li>`;
         }).join('');
 
         const expHtml = data.experience.map(exp => {
             const desc = L(exp.description);
             return `
                 <li>
-                    <div class="tree-node-box">${L(exp.company)} · ${L(exp.title)}</div>
-                    ${desc ? `<ul><li><div class="tree-node-box tree-node-text">${desc}</div></li></ul>` : ''}
+                    <div class="tree-node-box">${escapeHtml(L(exp.company))} · ${escapeHtml(L(exp.title))}</div>
+                    ${desc ? `<ul><li><div class="tree-node-box tree-node-text">${escapeHtml(desc)}</div></li></ul>` : ''}
                 </li>
             `;
         }).join('');
 
         treeRoot.innerHTML = `
             <li>
-                <div class="tree-node-box root-box">${t('about.profile')}</div>
+                <div class="tree-node-box root-box">${escapeHtml(t('about.profile'))}</div>
                 <ul>
                     <li>
-                        <div class="tree-node-box cat-box">${t('about.education')}</div>
+                        <div class="tree-node-box cat-box">${escapeHtml(t('about.education'))}</div>
                         <ul>${eduHtml}</ul>
                     </li>
                     <li>
-                        <div class="tree-node-box cat-box">${t('about.experience')}</div>
+                        <div class="tree-node-box cat-box">${escapeHtml(t('about.experience'))}</div>
                         <ul>${expHtml}</ul>
                     </li>
                 </ul>
@@ -74,15 +75,15 @@ function renderCv(data) {
 
         itemsContainer.innerHTML = data.skills.map((skill, i) => {
             const item = typeof skill === 'string' ? { name: skill } : skill;
-            const type = item.type || 'tool';
+            const type = String(item.type || 'tool').replace(/[^a-z0-9_-]/gi, '') || 'tool';
             return `
                 <li class="unlock-item type-${type}" style="--delay:${i * 50}ms">
                     <div class="unlock-head">
-                        <span class="unlock-icon" aria-hidden="true">${ITEM_ICONS[type] || '◆'}</span>
-                        <span class="unlock-badge">${t('items.unlocked')}</span>
+                        <span class="unlock-icon" aria-hidden="true">${escapeHtml(ITEM_ICONS[type] || '◆')}</span>
+                        <span class="unlock-badge">${escapeHtml(t('items.unlocked'))}</span>
                     </div>
-                    <div class="unlock-name"${langAttr(item.name)}>${L(item.name)}</div>
-                    <div class="unlock-type">${t('items.type.' + type)}</div>
+                    <div class="unlock-name"${langAttr(item.name)}>${escapeHtml(L(item.name))}</div>
+                    <div class="unlock-type">${escapeHtml(t('items.type.' + type))}</div>
                 </li>
             `;
         }).join('');
@@ -93,7 +94,7 @@ function renderCv(data) {
     if (devStores && data.developer) {
         const stores = data.developer.stores || {};
         devStores.innerHTML = `
-            <span class="dev-name"><span class="dev-prefix">${t('projects.dev')}</span> <span lang="en">${data.developer.name || ''}</span></span>
+            <span class="dev-name"><span class="dev-prefix">${escapeHtml(t('projects.dev'))}</span> <span lang="en">${escapeHtml(data.developer.name || '')}</span></span>
             <div class="store-row">${['android', 'ios'].map(p => storeButton(p, stores[p])).join('')}</div>
         `;
     }
@@ -104,7 +105,7 @@ function renderCv(data) {
         projectContainer.innerHTML = data.projects.map((project, i) => {
             const titleKey = typeof project.title === 'string' ? project.title : (project.title.en || project.title.tr);
             const tagsHtml = (project.tags || [])
-                .map(tag => `<span class="tag"${langAttr(tag)}>${L(tag)}</span>`)
+                .map(tag => `<span class="tag"${langAttr(tag)}>${escapeHtml(L(tag))}</span>`)
                 .join('');
 
             // Older entries may still have a single "url": treat it as the Android link
@@ -117,16 +118,16 @@ function renderCv(data) {
             let privacyHtml = '';
             if ('privacy' in project) {
                 privacyHtml = project.privacy
-                    ? `<a class="privacy-link" href="${project.privacy}" target="_blank" rel="noopener">${t('projects.privacy')} ↗</a>`
-                    : `<span class="privacy-link is-empty" title="${t('store.soon')}">${t('projects.privacy')}</span>`;
+                    ? `<a class="privacy-link" href="${escapeHtml(project.privacy)}" target="_blank" rel="noopener">${escapeHtml(t('projects.privacy'))} ↗</a>`
+                    : `<span class="privacy-link is-empty" title="${escapeHtml(t('store.soon'))}">${escapeHtml(t('projects.privacy'))}</span>`;
             }
 
             return `
                 <article class="project-card detect" style="--delay:${i * 70}ms">
-                    <span class="detect-label" lang="en">obj_${String(i + 1).padStart(2, '0')} · ${confidence(titleKey)}</span>
+                    <span class="detect-label" lang="en">obj_${String(i + 1).padStart(2, '0')} · ${escapeHtml(confidence(titleKey))}</span>
                     ${projectIcon(project, titleKey)}
                     <div class="project-body">
-                        <h3 class="project-title"${langAttr(project.title)}>${L(project.title)}</h3>
+                        <h3 class="project-title"${langAttr(project.title)}>${escapeHtml(L(project.title))}</h3>
                         ${tagsHtml ? `<div class="tag-row">${tagsHtml}</div>` : ''}
                         ${storesHtml ? `<div class="store-row">${storesHtml}</div>` : ''}
                         ${privacyHtml}

@@ -13,7 +13,7 @@ function renderLayout() {
     const navSlot = document.getElementById('site-nav');
     if (navSlot) {
         navSlot.outerHTML = `
-            <nav class="navbar navbar-expand-lg fixed-top">
+            <nav class="navbar fixed-top">
                 <div class="container">
                     <a class="navbar-brand" href="index.html" data-i18n-aria="nav.home">
                         ${kirpiSvg(26)}
@@ -89,6 +89,10 @@ function startTypewriter() {
     clearInterval(typingInterval);
     const text = t('home.welcome');
     el.setAttribute('aria-label', text);
+    if (prefersReducedMotion()) {
+        el.textContent = text;
+        return;
+    }
     let i = 0;
     el.innerHTML = "<span class='terminal-cursor' aria-hidden='true'></span>";
     typingInterval = setInterval(() => {

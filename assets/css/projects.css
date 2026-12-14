@@ -142,9 +142,18 @@ a.privacy-link:hover {
   border-radius: 4px;
   padding: 0.4rem 0.75rem;
   text-decoration: none;
-  cursor: pointer;
   box-shadow: 0 2px 0 var(--line);
   transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+a.store-btn {
+  cursor: pointer;
+}
+
+.store-btn.is-empty {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
 }
 
 .store-btn svg {
@@ -154,7 +163,7 @@ a.privacy-link:hover {
   flex: 0 0 auto;
 }
 
-.store-btn:hover {
+a.store-btn:hover {
   color: var(--accent);
   border-color: var(--accent);
   transform: translateY(-1px);

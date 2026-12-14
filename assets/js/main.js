@@ -15,6 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const cyberLogo = document.getElementById('cyber-logo');
 
     function playGlitchEffect(element) {
+        if (prefersReducedMotion()) {
+            element.textContent = element.dataset.value;
+            return;
+        }
         let iteration = 0;
         clearInterval(element.dataset.glitchInterval);
 
@@ -40,18 +44,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Highlight the current page in the navbar
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('.nav-link').forEach(link => {
-        if (link.getAttribute('href') === currentPage) {
-            link.classList.add('active');
-            link.setAttribute('aria-current', 'page');
-        }
-    });
+    const page = document.body.dataset.page;
+    const activeHref = { about: 'about.html', projects: 'projects.html' }[page];
+    if (activeHref) {
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.getAttribute('href') === activeHref) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+    }
 
     startTypewriter();
 
     // Home page interactions
-    if (currentPage === 'index.html' || currentPage === '') {
+    if (page === 'home') {
         // Clicking empty space spawns a tiny jumping kirpi
         document.body.addEventListener('click', (e) => {
             if (e.target.closest('#kirpi-game-overlay, .start-menu, .navbar, footer')) return;
@@ -144,7 +151,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load CV data for all dynamic sections
     fetch('data/cv.json', { cache: 'no-cache' })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+        })
         .then(data => {
             cvData = data;
             renderCv(data);

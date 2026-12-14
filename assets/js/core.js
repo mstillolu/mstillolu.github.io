@@ -90,7 +90,7 @@ function pixelIcon(seed) {
 function projectIcon(project, seed) {
     const color = iconColor(seed)[0];
     if (project.icon) {
-        return `<div class="project-icon has-image" style="--icon-color:${color}"><img src="${project.icon}" alt="" width="64" height="64" loading="lazy" decoding="async"></div>`;
+        return `<div class="project-icon has-image" style="--icon-color:${color}"><img src="${escapeHtml(project.icon)}" alt="" width="64" height="64" loading="lazy" decoding="async"></div>`;
     }
     return `<div class="project-icon" style="--icon-color:${color}">${pixelIcon(seed)}</div>`;
 }
@@ -107,6 +107,22 @@ function getEmail(email) {
     return `${email.user}@${email.domain}`;
 }
 
+const HTML_ESCAPE_MAP = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+};
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => HTML_ESCAPE_MAP[ch]);
+}
+
+function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
 // Untranslated (plain string) values are English names: keep Turkish casing off them
 function langAttr(value) {
     return typeof value === 'string' ? ' lang="en"' : '';
@@ -115,7 +131,7 @@ function langAttr(value) {
 function storeButton(platform, url) {
     const inner = `${STORE_ICONS[platform]}<span>${STORE_NAMES[platform]}</span>`;
     if (url) {
-        return `<a class="store-btn" href="${url}" target="_blank" rel="noopener">${inner}</a>`;
+        return `<a class="store-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">${inner}</a>`;
     }
-    return `<button class="store-btn" type="button" title="${t('store.soon')}">${inner}</button>`;
+    return `<span class="store-btn is-empty" aria-disabled="true" title="${escapeHtml(t('store.soon'))}">${inner}</span>`;
 }

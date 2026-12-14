@@ -10,7 +10,7 @@
    ========================================================= */
 .navbar {
   min-height: var(--nav-h);
-  background-color: rgba(11, 13, 16, 0.82) !important;
+  background-color: rgba(11, 13, 16, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -19,7 +19,7 @@
 
 /* Opened mobile menu: solid background so page content doesn't show through */
 .navbar:has(.navbar-collapse.show) {
-  background-color: var(--bg) !important;
+  background-color: var(--bg);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
 }
 
@@ -29,7 +29,7 @@
   gap: 0.6rem;
   font-family: var(--font-pixel);
   font-size: 1.3rem;
-  color: var(--text) !important;
+  color: var(--text);
 }
 
 #cyber-logo {
@@ -45,14 +45,14 @@
 .nav-link {
   position: relative;
   font-size: 0.95rem;
-  color: var(--muted) !important;
-  padding: 0.5rem 1rem !important;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
   transition: color 0.15s;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--text) !important;
+  color: var(--text);
 }
 
 /* Pixel underline for the current page */

@@ -311,7 +311,7 @@ const KirpiRunner = (() => {
     function die() {
         state = 'dead';
         deathT = 0;
-        shakeT = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 18;
+        shakeT = prefersReducedMotion() ? 0 : 18;
         kirpi.vy = -3.2;
         kirpi.onGround = false;
         // A few quills fly off
@@ -486,6 +486,10 @@ const KirpiRunner = (() => {
 
     function resize() {
         W = window.matchMedia('(max-width: 600px)').matches ? NARROW_W : WIDE_W;
+        if (Array.isArray(hills)) {
+            const neededHills = Math.ceil(W / 8) + 2;
+            while (hills.length < neededHills) hills.push(Math.round(rand(6, 22)));
+        }
         const rect = canvas.getBoundingClientRect();
         const dpr = window.devicePixelRatio || 1;
         scale = Math.max(1, Math.ceil((rect.width * dpr) / W));
@@ -525,6 +529,7 @@ const KirpiRunner = (() => {
         overlay = document.createElement('div');
         overlay.id = 'kirpi-game-overlay';
         overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
         overlay.dataset.i18nAria = 'game.dialog';
         overlay.innerHTML = `
             <div id="kirpi-minigame-container">
@@ -580,6 +585,28 @@ const KirpiRunner = (() => {
         document.addEventListener('keydown', (e) => {
             if (!isOpen()) return;
             if (e.code === 'Escape') return close();
+            if (e.key === 'Tab') {
+                const focusables = [...overlay.querySelectorAll('button')].filter(el => el.offsetParent !== null);
+                if (!focusables.length) {
+                    e.preventDefault();
+                    canvas.focus({ preventScroll: true });
+                    return;
+                }
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                const active = document.activeElement;
+                if (!focusables.includes(active)) {
+                    e.preventDefault();
+                    (e.shiftKey ? last : first).focus();
+                } else if (e.shiftKey && active === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && active === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+                return;
+            }
             if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
                 e.preventDefault();
                 if (e.repeat) return;
@@ -602,7 +629,16 @@ const KirpiRunner = (() => {
     function init(trigger) {
         returnFocusTo = trigger;
         buildOverlay();
-        return { open, isOpen, refreshText: () => { if (hud) updateHud(); } };
+        return {
+            open,
+            isOpen,
+            refreshText: () => {
+                if (hud) updateHud();
+                if (overScreen && overScreen.style.display === 'flex') {
+                    finalScore.textContent = `${t('game.score')}: ${Math.floor(score)}`;
+                }
+            }
+        };
     }
 
     return { init };

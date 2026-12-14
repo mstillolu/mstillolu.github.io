@@ -225,7 +225,6 @@ const KirpiRunner = (() => {
         bufferT = 0;
         burst(kirpi.x + 12, kirpi.y + kirpi.h, colors.mascotBody, 8, 1.3);
         burst(kirpi.x + 12, kirpi.y + kirpi.h, colors.vision, 5, 1.0);
-        updateHud();
     }
 
     // -----------------------------------------------------------------------
@@ -499,10 +498,6 @@ const KirpiRunner = (() => {
         const eyeY = Math.round(baseY + (4 - (BODY_ROWS - bodyRows.length)) * px);
         if (octo) {
             OCTO_EYES_X.forEach(ex => ctx.fillRect(Math.round(kirpi.x + ex * px), eyeY, px, blink ? 1 : px));
-            if (state === 'play' && !kirpi.onGround && kirpi.airJumps > 0) {
-                ctx.fillStyle = colors.vision;
-                ctx.fillRect(Math.round(kirpi.x + 14), Math.round(kirpi.y + kirpi.h + 1), 2, 2);
-            }
         } else {
             ctx.fillRect(Math.round(kirpi.x + EYE_X * px), eyeY, px, blink ? 1 : px);
         }
@@ -559,9 +554,7 @@ const KirpiRunner = (() => {
     }
 
     function updateHud() {
-        const inkReady = kirpi ? kirpi.airJumps > 0 : true;
-        const inkTag = isOctopus() ? (inkReady ? '[INK ●]   ' : '[INK ○]   ') : '';
-        hud.textContent = `${inkTag}${t('game.best')} ${pad(Math.max(best || 0, score || 0))}   ${t('game.score')} ${pad(score || 0)}`;
+        hud.textContent = `${t('game.best')} ${pad(Math.max(best || 0, score || 0))}   ${t('game.score')} ${pad(score || 0)}`;
     }
 
     function startGame() {

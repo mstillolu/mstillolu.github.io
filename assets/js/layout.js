@@ -16,7 +16,7 @@ function renderLayout() {
             <nav class="navbar fixed-top">
                 <div class="container">
                     <a class="navbar-brand" href="index.html" data-i18n-aria="nav.home">
-                        ${kirpiSvg(26)}
+                        <span class="brand-mascot" aria-hidden="true">${mascotSvg(26)}</span>
                         <span id="cyber-logo" data-value="mstillolu" aria-hidden="true">mstillolu</span>
                     </a>
                     <button class="lang-toggle" type="button" data-i18n-aria="lang.label">
@@ -41,7 +41,7 @@ function renderLayout() {
         footer.innerHTML = `
             <div class="container">
                 <div id="footer-contact" class="footer-links"></div>
-                <p class="footer-sign">&copy; ${new Date().getFullYear()} mstillolu ${kirpiSvg(18)}</p>
+                <p class="footer-sign">&copy; ${new Date().getFullYear()} mstillolu <span class="footer-mascot" aria-hidden="true">${mascotSvg(18)}</span></p>
             </div>
         `;
     }
@@ -76,6 +76,88 @@ function renderLayout() {
             e.stopPropagation();
             setLang(lang === 'tr' ? 'en' : 'tr');
         });
+    }
+
+    if (!document.getElementById('mascot-toggle')) {
+        const btn = document.createElement('button');
+        btn.id = 'mascot-toggle';
+        btn.className = 'mascot-toggle';
+        btn.type = 'button';
+        btn.innerHTML = '<span class="mascot-toggle-icon" aria-hidden="true"></span><span class="mascot-toggle-label"></span>';
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMascot();
+        });
+        document.body.appendChild(btn);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Mascot switcher & live DOM sync
+// ---------------------------------------------------------------------------
+function syncMascotDom(animate = false) {
+    const m = getMascot();
+    const data = MASCOTS[m] || MASCOTS.kirpi;
+    const next = m === 'octopus' ? 'kirpi' : 'octopus';
+
+    document.querySelectorAll('.brand-mascot').forEach(el => { el.innerHTML = mascotSvg(26, '', m); });
+    document.querySelectorAll('.footer-mascot').forEach(el => { el.innerHTML = mascotSvg(18, '', m); });
+
+    const toggleBtn = document.getElementById('mascot-toggle');
+    if (toggleBtn) {
+        const iconEl = toggleBtn.querySelector('.mascot-toggle-icon');
+        const labelEl = toggleBtn.querySelector('.mascot-toggle-label');
+        const actionKey = next === 'octopus' ? 'mascot.toOctopus' : 'mascot.toKirpi';
+        if (iconEl) iconEl.innerHTML = mascotSvg(22, '', next, true);
+        toggleBtn.dataset.i18nAria = actionKey;
+        toggleBtn.dataset.i18nTitle = actionKey;
+        if (labelEl) labelEl.dataset.i18n = next === 'octopus' ? 'mascot.badge.octopus' : 'mascot.badge.kirpi';
+    }
+
+    const edgePathEl = document.querySelector('.kirpi-edge path');
+    if (edgePathEl) edgePathEl.setAttribute('d', data.edgePath);
+
+    const holoSvg = document.querySelector('.holo-kirpi');
+    if (holoSvg) {
+        const titleEl = holoSvg.querySelector('title');
+        holoSvg.innerHTML = (titleEl ? titleEl.outerHTML : '') + mascotPathsHtml(m);
+        if (animate && !prefersReducedMotion()) {
+            const els = ['.holo-kirpi', '.scanline', '.kirpi-box']
+                .map(sel => document.querySelector(sel))
+                .filter(Boolean);
+            els.forEach(el => { el.style.animation = 'none'; });
+            void document.body.offsetWidth;
+            els.forEach(el => { el.style.animation = ''; });
+        }
+    }
+
+    const nfSvg = document.querySelector('.notfound-kirpi .kirpi-svg');
+    if (nfSvg) nfSvg.innerHTML = mascotPathsHtml(m);
+
+    updateFavicon(m);
+}
+
+function setMascot(next, { animate = false } = {}) {
+    const chosen = next === 'octopus' ? 'octopus' : 'kirpi';
+    if (chosen === 'octopus') {
+        document.documentElement.dataset.mascot = 'octopus';
+    } else {
+        delete document.documentElement.dataset.mascot;
+    }
+    try { localStorage.setItem('mascot', chosen); } catch (e) { /* ignore */ }
+    syncMascotDom(animate);
+    applyStaticI18n();
+    logMascotSignature(chosen);
+    if (window.kirpiGame && window.kirpiGame.refreshTheme) window.kirpiGame.refreshTheme();
+}
+
+function toggleMascot() {
+    setMascot(isOctopus() ? 'kirpi' : 'octopus', { animate: true });
+    const btn = document.getElementById('mascot-toggle');
+    if (btn && !prefersReducedMotion()) {
+        btn.classList.remove('is-pop');
+        void btn.offsetWidth;
+        btn.classList.add('is-pop');
     }
 }
 

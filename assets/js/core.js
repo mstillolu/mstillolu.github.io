@@ -4,26 +4,96 @@
   ██▄███████████▀
    ▀███▀▀▀███▀▀
 */
-// Shared helpers: kirpi signature, store buttons and procedural pixel icons.
+// Shared helpers: mascot registry, store buttons and procedural pixel icons.
 
 const KIRPI_PATH = "M5 4h6v1H5zM3 5h10v1H3zM2 6h12v1H2zM1 7h14v1H1zM0 8h15v1H0zM0 9h14v1H0zM1 10h12v1H1zM2 11h3v1H2zM8 11h3v1H8z";
 
-const KIRPI_SIGNATURE = [
-    "   ▄▄██████▄▄",
-    " ▄████████████▄",
-    "██▄███████████▀",
-    " ▀███▀▀▀███▀▀"
-].join("\n");
+const MASCOTS = {
+    kirpi: {
+        bodyPath: KIRPI_PATH,
+        hiPath: '',
+        eyePath: 'M2 8h1v1H2z',
+        edgePath: 'M5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM14 8h1v1h-1zM0 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1z',
+        previewColors: { body: '#00ff88', hi: '#b6ffd9', eye: '#0b0d10' },
+        themeColor: '#0b0d10',
+        logColor: '#00ff88',
+        ascii: [
+            "   ▄▄██████▄▄",
+            " ▄████████████▄",
+            "██▄███████████▀",
+            " ▀███▀▀▀███▀▀"
+        ].join("\n")
+    },
+    octopus: {
+        bodyPath: 'M5 2h6v1H5zM3 3h10v1H3zM2 4h12v4H2zM3 8h10v2H3zM2 10h2v1H2zM5 10h2v1H5zM9 10h2v1H9zM12 10h2v1H12zM1 11h2v1H1zM5 11h2v1H5zM9 11h2v1H9zM13 11h2v1H13zM0 12h2v1H0zM5 12h1v1H5zM10 12h1v1H10zM14 12h2v1H14z',
+        hiPath: 'M5 3h3v1H5zM4 4h1v2H4z',
+        eyePath: 'M5 6h1v2H5zM10 6h1v2H10z',
+        edgePath: 'M5 2h6v1H5zM3 3h2v1H3zM11 3h2v1H11zM2 4h1v4H2zM13 4h1v4H13zM3 8h1v1H3zM12 8h1v1H12zM3 9h2v1H3zM7 9h2v1H7zM11 9h2v1H11zM2 10h2v1H2zM5 10h2v1H5zM9 10h2v1H9zM12 10h2v1H12zM1 11h2v1H1zM5 11h2v1H5zM9 11h2v1H9zM13 11h2v1H13zM0 12h2v1H0zM5 12h1v1H5zM10 12h1v1H10zM14 12h2v1H14z',
+        previewColors: { body: '#274c9e', hi: '#6cb8ff', eye: '#e2f5ff' },
+        themeColor: '#060a14',
+        logColor: '#5b9bff',
+        ascii: [
+            "    ▄▄██████▄▄",
+            "  ▄████████████▄",
+            " ██▀▀████████▀▀██",
+            " ████████████████",
+            "▄██▄██▄████▄██▄██",
+            "▀  ▀          ▀ ▀"
+        ].join("\n")
+    }
+};
 
-// Signature for anyone who opens the browser console
-console.log('%c' + KIRPI_SIGNATURE, 'color:#00ff88; font-family:monospace; font-size:14px; line-height:1.1;');
+function getMascot() {
+    if (document.documentElement.dataset.mascot === 'octopus') return 'octopus';
+    try {
+        if (localStorage.getItem('mascot') === 'octopus') return 'octopus';
+    } catch (e) { /* storage may be blocked */ }
+    return 'kirpi';
+}
+
+function isOctopus() {
+    return getMascot() === 'octopus';
+}
+
+function mascotPathsHtml(mascot = getMascot(), fixedColors = false) {
+    const m = MASCOTS[mascot] || MASCOTS.kirpi;
+    const bodyFill = fixedColors ? m.previewColors.body : 'var(--mascot-body)';
+    const hiFill = fixedColors ? m.previewColors.hi : 'var(--mascot-hi)';
+    const eyeFill = fixedColors ? m.previewColors.eye : 'var(--mascot-eye)';
+    return `<path fill="${bodyFill}" d="${m.bodyPath}" />${m.hiPath ? `<path fill="${hiFill}" d="${m.hiPath}" />` : ''}<path fill="${eyeFill}" d="${m.eyePath}" />`;
+}
+
+function mascotSvg(size, extraClass = '', mascot = getMascot(), fixedColors = false) {
+    return `<svg class="kirpi-svg ${extraClass}" viewBox="0 0 16 16" width="${size}" height="${size}" shape-rendering="crispEdges" aria-hidden="true">${mascotPathsHtml(mascot, fixedColors)}</svg>`;
+}
 
 function kirpiSvg(size, extraClass = '') {
-    return `<svg class="kirpi-svg ${extraClass}" viewBox="0 0 16 16" width="${size}" height="${size}" shape-rendering="crispEdges" aria-hidden="true">
-        <path fill="var(--accent)" d="${KIRPI_PATH}" />
-        <rect fill="#0b0d10" x="2" y="8" width="1" height="1" />
-    </svg>`;
+    return mascotSvg(size, extraClass);
 }
+
+function logMascotSignature(mascot = getMascot()) {
+    const m = MASCOTS[mascot] || MASCOTS.kirpi;
+    console.log('%c' + m.ascii, `color:${m.logColor}; font-family:monospace; font-size:14px; line-height:1.1;`);
+}
+
+function updateFavicon(mascot = getMascot()) {
+    const m = MASCOTS[mascot] || MASCOTS.kirpi;
+    const iconLink = document.querySelector('link[rel="icon"]');
+    if (iconLink) {
+        if (mascot === 'octopus') {
+            const c = m.previewColors;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="${c.body}" d="${m.bodyPath}"/><path fill="${c.hi}" d="${m.hiPath}"/><path fill="${c.eye}" d="${m.eyePath}"/></svg>`;
+            iconLink.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+        } else {
+            iconLink.href = 'assets/img/favicon.svg';
+        }
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', m.themeColor);
+}
+
+// Signature for anyone who opens the browser console
+logMascotSignature();
 
 
 const ITEM_ICONS = { language: '{ }', engine: '▣', tool: '⚒', field: '◆', spoken: '✉' };

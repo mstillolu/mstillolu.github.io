@@ -12,7 +12,7 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(5, 7, 9, 0.85);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
   backdrop-filter: blur(8px);
   z-index: 10000;
 }
@@ -83,7 +83,7 @@
 .game-screen {
   position: absolute;
   inset: 0;
-  background: rgba(11, 13, 16, 0.78);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -45,6 +45,16 @@
   .project-grid {
     grid-template-columns: 1fr;
   }
+
+  .mascot-toggle {
+    left: 12px;
+    bottom: 12px;
+    padding: 0.45rem;
+  }
+
+  .mascot-toggle-label {
+    display: none;
+  }
 }
 
 /* =========================================================

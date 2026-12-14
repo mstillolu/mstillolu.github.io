@@ -42,7 +42,7 @@
    Kirpi mascot
    ========================================================= */
 .kirpi-svg {
-  fill: var(--accent);
+  fill: var(--mascot-body);
 }
 
 .dynamic-kirpi {
@@ -53,9 +53,20 @@
   z-index: 10000;
 }
 
+html[data-mascot="octopus"] .dynamic-kirpi {
+  animation: octo-swim 1.05s ease-out forwards;
+}
+
 @keyframes kirpi-jump {
   0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
   100% { transform: translate(-50%, -150%) scale(1.15) rotate(15deg); opacity: 0; }
+}
+
+@keyframes octo-swim {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  35% { transform: translate(-58%, -85%) scale(1.08) rotate(-8deg); opacity: 0.95; }
+  70% { transform: translate(-42%, -125%) scale(1.12) rotate(7deg); opacity: 0.6; }
+  100% { transform: translate(-52%, -165%) scale(1.15) rotate(-4deg); opacity: 0; }
 }
 
 /* =========================================================
@@ -120,7 +131,7 @@
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 3px 0 #00a85a;
+  box-shadow: 0 3px 0 var(--btn-primary-shadow);
 }
 
 .btn-pixel.primary:hover {
@@ -178,4 +189,74 @@
 @keyframes unlockIn {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
+}
+
+/* =========================================================
+   Bottom-left mascot switcher
+   ========================================================= */
+.mascot-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9980;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--muted);
+  box-shadow: 0 3px 0 var(--line), 0 8px 20px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.mascot-toggle:hover,
+.mascot-toggle:focus-visible {
+  color: var(--text);
+  border-color: #5b9bff;
+  transform: translateY(-2px);
+}
+
+html[data-mascot="octopus"] .mascot-toggle:hover,
+html[data-mascot="octopus"] .mascot-toggle:focus-visible {
+  border-color: #00ff88;
+}
+
+.mascot-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mascot-toggle-icon svg {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.mascot-toggle:hover .mascot-toggle-icon svg {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.mascot-toggle-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.mascot-toggle.is-pop::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--vision);
+  border-radius: 8px;
+  pointer-events: none;
+  animation: sonarPop 0.45s ease-out forwards;
+}
+
+@keyframes sonarPop {
+  from { opacity: 0.85; transform: scale(0.95); }
+  to { opacity: 0; transform: scale(1.35); }
 }

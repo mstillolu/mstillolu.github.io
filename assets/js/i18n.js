@@ -67,7 +67,19 @@ const I18N = {
         'notfound.label': 'kirpi · 0.00',
         'notfound.heading': 'Sayfa bulunamadı',
         'notfound.text': 'Kirpi her yere baktı ama bu sayfayı bulamadı.',
-        'notfound.home': 'Ana sayfaya dön'
+        'notfound.home': 'Ana sayfaya dön',
+        'kirpi.aria.octopus': 'Ahtapot Dalışı oyununu aç',
+        'hero.label.octopus': 'ahtapot · 0.99',
+        'game.dialog.octopus': 'Ahtapot Dalışı oyunu',
+        'game.title.octopus': 'AHTAPOT DALIŞI',
+        'game.label.kirpi.octopus': 'ahtapot',
+        'game.tip.octopus': 'İncileri topla, buglardan kaç!',
+        'notfound.label.octopus': 'ahtapot · 0.00',
+        'notfound.text.octopus': 'Ahtapot her yere baktı ama bu sayfayı bulamadı.',
+        'mascot.toOctopus': 'Ahtapot temasına geç',
+        'mascot.toKirpi': 'Kirpi temasına dön',
+        'mascot.badge.octopus': 'ahtapot',
+        'mascot.badge.kirpi': 'kirpi'
     },
     en: {
         'title.home': 'mstillolu',
@@ -126,7 +138,19 @@ const I18N = {
         'notfound.label': 'hedgehog · 0.00',
         'notfound.heading': 'Page not found',
         'notfound.text': 'The hedgehog looked everywhere but could not find this page.',
-        'notfound.home': 'Back to home'
+        'notfound.home': 'Back to home',
+        'kirpi.aria.octopus': 'Open the Octopus Dive game',
+        'hero.label.octopus': 'octopus · 0.99',
+        'game.dialog.octopus': 'Octopus Dive game',
+        'game.title.octopus': 'OCTOPUS DIVE',
+        'game.label.kirpi.octopus': 'octopus',
+        'game.tip.octopus': 'Grab pearls, dodge the bugs!',
+        'notfound.label.octopus': 'octopus · 0.00',
+        'notfound.text.octopus': 'The octopus looked everywhere but could not find this page.',
+        'mascot.toOctopus': 'Switch to Octopus theme',
+        'mascot.toKirpi': 'Switch to Hedgehog theme',
+        'mascot.badge.octopus': 'octopus',
+        'mascot.badge.kirpi': 'hedgehog'
     }
 };
 
@@ -141,6 +165,11 @@ function detectLang() {
 let lang = detectLang();
 
 function t(key) {
+    if (typeof isOctopus === 'function' && isOctopus()) {
+        const octoKey = key + '.octopus';
+        const octoVal = (I18N[lang] && I18N[lang][octoKey]) || I18N.tr[octoKey];
+        if (octoVal) return octoVal;
+    }
     return (I18N[lang] && I18N[lang][key]) || I18N.tr[key] || key;
 }
 

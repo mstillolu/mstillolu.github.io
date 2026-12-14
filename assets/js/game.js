@@ -21,7 +21,7 @@ const KirpiRunner = (() => {
 
     // Balance values and sprites live in game-data.js
     const CFG = KIRPI_RUNNER_CFG;
-    const { KIRPI_RIGHT, KIRPI_LEGS_RIGHT, EYE_X, BUG, TOWER, DRONE, APPLE } = KIRPI_RUNNER_SPRITES;
+    const { KIRPI_RIGHT, KIRPI_LEGS_RIGHT, EYE_X, OCTO_BODY, OCTO_LEGS, OCTO_EYES_X, PEARL, BUG, TOWER, DRONE, APPLE } = KIRPI_RUNNER_SPRITES;
     const BODY_ROWS = KIRPI_RUNNER_SPRITES.bodyRows;
 
     let colors = {};
@@ -47,11 +47,15 @@ const KirpiRunner = (() => {
             hill: v('--surface-2', '#161b21'),
             line: v('--line-strong', '#34404b'),
             muted: v('--muted', '#8d9aa3'),
+            text: v('--text', '#e7ece9'),
             accent: v('--accent', '#00ff88'),
             vision: v('--vision', '#38d6ff'),
             danger: v('--danger', '#ff4d6d'),
             gold: v('--gold', '#ffd166'),
             violet: v('--violet', '#a78bfa'),
+            mascotBody: v('--mascot-body', '#00ff88'),
+            mascotHi: v('--mascot-hi', '#b6ffd9'),
+            mascotEye: v('--mascot-eye', '#0b0d10'),
         };
     }
 
@@ -232,10 +236,15 @@ const KirpiRunner = (() => {
         const moving = state === 'play';
         const worldSpeed = moving ? speed : (state === 'ready' ? 0.4 : 0);
 
-        // Background parallax
+        // Background parallax (stars or rising underwater bubbles in octopus mode)
+        const octo = isOctopus();
         stars.forEach(s => {
             s.x -= worldSpeed * 0.08 * dt;
-            if (s.x < 0) { s.x += W; s.y = rand(6, 70); }
+            if (octo) {
+                s.y -= (0.12 + s.b * 0.14) * dt;
+                if (s.y < 4) { s.y = GROUND - 6; s.x = rand(0, W); }
+            }
+            if (s.x < 0) { s.x += W; s.y = rand(6, octo ? GROUND - 10 : 70); }
         });
         hillOffset += worldSpeed * 0.3 * dt;
         while (hillOffset >= 8) { hillOffset -= 8; hills.shift(); hills.push(Math.round(rand(6, 22))); }
@@ -273,9 +282,18 @@ const KirpiRunner = (() => {
         }
         if (bufferT > 0) bufferT -= dt;
 
-        // Running dust
+        // Running dust (or tiny bubbles in octopus mode)
         if (kirpi.onGround && Math.floor(frame) % 6 === 0) {
-            particles.push({ x: kirpi.x + 2, y: GROUND - 1, vx: -speed * 0.3, vy: -0.2, life: 14, size: 1, color: colors.line, gravity: 0 });
+            particles.push({
+                x: kirpi.x + 2,
+                y: GROUND - 1,
+                vx: -speed * 0.3,
+                vy: octo ? -0.35 : -0.2,
+                life: 14,
+                size: 1,
+                color: octo ? colors.vision : colors.line,
+                gravity: octo ? -0.02 : 0
+            });
         }
 
         // Obstacles and apples
@@ -329,10 +347,18 @@ const KirpiRunner = (() => {
 
         if (shakeT > 0) ctx.translate(Math.round(rand(-2, 2)), Math.round(rand(-2, 2)));
 
-        // Stars
+        // Stars / underwater bubbles
+        const octo = isOctopus();
         stars.forEach(s => {
             ctx.fillStyle = s.b > 0.7 ? colors.vision : colors.line;
-            ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
+            const sx = Math.round(s.x), sy = Math.round(s.y);
+            if (octo && s.b > 0.75) {
+                ctx.fillRect(sx, sy, 2, 2);
+                ctx.fillStyle = colors.bg;
+                ctx.fillRect(sx, sy, 1, 1);
+            } else {
+                ctx.fillRect(sx, sy, 1, 1);
+            }
         });
 
         // Pixel hills
@@ -353,7 +379,11 @@ const KirpiRunner = (() => {
         for (const e of entities) {
             if (e.kind === 'apple') {
                 const bob = Math.round(Math.sin((frame + e.bob * 10) / 10) * 1.5);
-                drawSprite(APPLE, e.x, e.y + bob, 2, colors.gold, colors.accent);
+                if (octo) {
+                    drawSprite(PEARL, e.x, e.y + bob, 2, colors.gold, colors.text);
+                } else {
+                    drawSprite(APPLE, e.x, e.y + bob, 2, colors.gold, colors.accent);
+                }
                 continue;
             }
             if (e.kind === 'bug') drawSprite(BUG, e.x, e.y, 2, colors.danger);
@@ -396,9 +426,11 @@ const KirpiRunner = (() => {
 
     function drawKirpi() {
         const px = 2;
+        const octo = isOctopus();
         // Squash/stretch: change height a little, keep feet on the same line
         const sq = Math.round(kirpi.squash / 2);
-        const bodyRows = sq > 0 ? KIRPI_RIGHT.slice(sq) : KIRPI_RIGHT;
+        const bodySource = octo ? OCTO_BODY : KIRPI_RIGHT;
+        const bodyRows = sq > 0 ? bodySource.slice(sq) : bodySource;
         const lift = sq < 0 ? -sq * px : 0;
         const baseY = kirpi.y + (BODY_ROWS - bodyRows.length) * px - lift;
 
@@ -407,29 +439,45 @@ const KirpiRunner = (() => {
             return;
         }
 
-        drawSprite(bodyRows, kirpi.x, baseY, px, colors.accent);
-        const legFrame = kirpi.onGround && state === 'play' ? Math.floor(frame / 5) % 2 : 0;
-        drawSprite([KIRPI_LEGS_RIGHT[legFrame]], kirpi.x, kirpi.y + BODY_ROWS * px, px, colors.accent);
+        drawSprite(bodyRows, kirpi.x, baseY, px, octo ? colors.mascotBody : colors.accent, colors.mascotHi);
+        if (octo) {
+            const legFrame = Math.floor(frame / 7) % 2;
+            drawSprite([OCTO_LEGS[legFrame]], kirpi.x, kirpi.y + BODY_ROWS * px, px, colors.mascotBody);
+        } else {
+            const legFrame = kirpi.onGround && state === 'play' ? Math.floor(frame / 5) % 2 : 0;
+            drawSprite([KIRPI_LEGS_RIGHT[legFrame]], kirpi.x, kirpi.y + BODY_ROWS * px, px, colors.accent);
+        }
 
-        // Eye, with a blink now and then
+        // Eye(s), with a blink now and then
         const blink = Math.floor(frame) % 180 < 6;
-        ctx.fillStyle = colors.bg;
-        ctx.fillRect(Math.round(kirpi.x + EYE_X * px), Math.round(baseY + (4 - (BODY_ROWS - bodyRows.length)) * px), px, blink ? 1 : px);
+        ctx.fillStyle = octo ? colors.mascotEye : colors.bg;
+        const eyeY = Math.round(baseY + (4 - (BODY_ROWS - bodyRows.length)) * px);
+        if (octo) {
+            OCTO_EYES_X.forEach(ex => ctx.fillRect(Math.round(kirpi.x + ex * px), eyeY, px, blink ? 1 : px));
+        } else {
+            ctx.fillRect(Math.round(kirpi.x + EYE_X * px), eyeY, px, blink ? 1 : px);
+        }
 
         drawDetection(kirpi, `${t('game.label.kirpi')} 0.99`, colors.vision);
     }
 
-    // Defeated kirpi: upside down, legs kicking, X eye and dizzy stars
+    // Defeated mascot: upside down, limbs kicking, X eye(s) and dizzy stars
     function drawDeadKirpi(px) {
+        const octo = isOctopus();
         const kicking = deathT < 50 ? Math.floor(deathT / 4) % 2 : 0;
-        const rows = [...KIRPI_RIGHT, KIRPI_LEGS_RIGHT[kicking]].reverse();
-        drawSprite(rows, kirpi.x, kirpi.y, px, colors.accent);
+        const bodySource = octo ? OCTO_BODY : KIRPI_RIGHT;
+        const legsSource = octo ? OCTO_LEGS : KIRPI_LEGS_RIGHT;
+        const rows = [...bodySource, legsSource[kicking]].reverse();
+        drawSprite(rows, kirpi.x, kirpi.y, px, octo ? colors.mascotBody : colors.accent, colors.mascotHi);
 
-        // X eye (the eye row moves to row 3 when flipped)
-        const ex = Math.round(kirpi.x + EYE_X * px - 0.5);
+        // X eye(s) (the eye row moves to row 3 when flipped)
         const ey = Math.round(kirpi.y + 3 * px - 1);
-        ctx.fillStyle = colors.bg;
-        [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]].forEach(([dx, dy]) => ctx.fillRect(ex + dx, ey + dy, 1, 1));
+        ctx.fillStyle = octo ? colors.mascotEye : colors.bg;
+        const eyesX = octo ? OCTO_EYES_X : [EYE_X];
+        eyesX.forEach(col => {
+            const ex = Math.round(kirpi.x + col * px - 0.5);
+            [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]].forEach(([dx, dy]) => ctx.fillRect(ex + dx, ey + dy, 1, 1));
+        });
 
         drawDetection(kirpi, `${t('game.label.kirpi')} 0.12`, colors.danger);
 
@@ -626,19 +674,23 @@ const KirpiRunner = (() => {
         window.addEventListener('resize', () => { if (isOpen()) resize(); });
     }
 
+    function refreshText() {
+        if (hud) updateHud();
+        if (overScreen && overScreen.style.display === 'flex') {
+            finalScore.textContent = `${t('game.score')}: ${Math.floor(score)}`;
+        }
+    }
+
+    function refreshTheme() {
+        readColors();
+        refreshText();
+        if (isOpen()) draw();
+    }
+
     function init(trigger) {
         returnFocusTo = trigger;
         buildOverlay();
-        return {
-            open,
-            isOpen,
-            refreshText: () => {
-                if (hud) updateHud();
-                if (overScreen && overScreen.style.display === 'flex') {
-                    finalScore.textContent = `${t('game.score')}: ${Math.floor(score)}`;
-                }
-            }
-        };
+        return { open, isOpen, refreshText, refreshTheme };
     }
 
     return { init };

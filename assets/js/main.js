@@ -8,6 +8,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     renderLayout();
+    syncMascotDom(false);
     applyStaticI18n();
 
     // Glitch effect on the logo text (on load and on hover)
@@ -59,9 +60,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Home page interactions
     if (page === 'home') {
-        // Clicking empty space spawns a tiny jumping kirpi
+        // Clicking empty space spawns a tiny jumping mascot
         document.body.addEventListener('click', (e) => {
-            if (e.target.closest('#kirpi-game-overlay, .start-menu, .navbar, footer')) return;
+            if (e.target.closest('#kirpi-game-overlay, .start-menu, .navbar, footer, #mascot-toggle')) return;
 
             const kirpi = document.createElement('div');
             kirpi.className = 'dynamic-kirpi';

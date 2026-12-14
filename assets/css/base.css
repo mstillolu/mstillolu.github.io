@@ -32,6 +32,41 @@
 
   --radius: 6px;
   --nav-h: 68px;
+
+  --mascot-body: var(--accent);
+  --mascot-hi: #b6ffd9;
+  --mascot-eye: #0b0d10;
+  --hero-glow: rgba(0, 255, 136, 0.35);
+  --bg-glow: rgba(0, 255, 136, 0.07);
+  --btn-primary-shadow: #00a85a;
+  --footer-flash: rgba(0, 255, 136, 0.12);
+}
+
+html[data-mascot="octopus"] {
+  --bg: #060a14;
+  --surface: #0b1326;
+  --surface-2: #111d38;
+  --line: #1d2e52;
+  --line-strong: #2d4678;
+  --text: #e8f0ff;
+  --muted: #889ec4;
+
+  --accent: #5b9bff;
+  --accent-ink: #040d21;
+  --vision: #38e8ff;
+  --vision-ink: #02141a;
+  --danger: #ff5c8a;
+  --gold: #ffd166;
+  --pink: #c084fc;
+  --violet: #818cf8;
+
+  --mascot-body: #274c9e;
+  --mascot-hi: #6cb8ff;
+  --mascot-eye: #e2f5ff;
+  --hero-glow: rgba(56, 232, 255, 0.38);
+  --bg-glow: rgba(45, 108, 255, 0.16);
+  --btn-primary-shadow: #2457b8;
+  --footer-flash: rgba(91, 155, 255, 0.16);
 }
 
 /* =========================================================
@@ -171,7 +206,7 @@ body {
   padding-top: var(--nav-h);
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 255, 136, 0.07), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--bg-glow), transparent 60%),
     linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
   background-size: 100% 100%, 24px 24px, 24px 24px;

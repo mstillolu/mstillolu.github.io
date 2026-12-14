@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
             kirpi.style.top = e.pageY + 'px';
             kirpi.innerHTML = kirpiSvg(28);
             document.body.appendChild(kirpi);
-            setTimeout(() => kirpi.remove(), 900);
+            setTimeout(() => kirpi.remove(), isOctopus() ? 1080 : 920);
         });
 
         // Kirpi Runner minigame (game.js)

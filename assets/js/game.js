@@ -17,11 +17,14 @@ const KirpiRunner = (() => {
     const H = 150;
     const GROUND = 128;
     const FRAME_MS = 1000 / 60;
-    const BEST_KEY = 'kirpiRunnerBest';
+
+    function bestKey() {
+        return isOctopus() ? 'octoDiveBest' : 'kirpiRunnerBest';
+    }
 
     // Balance values and sprites live in game-data.js
     const CFG = KIRPI_RUNNER_CFG;
-    const { KIRPI_RIGHT, KIRPI_LEGS_RIGHT, EYE_X, OCTO_BODY, OCTO_LEGS, OCTO_EYES_X, PEARL, BUG, TOWER, DRONE, APPLE } = KIRPI_RUNNER_SPRITES;
+    const { KIRPI_RIGHT, KIRPI_LEGS_RIGHT, EYE_X, OCTO_BODY, OCTO_LEGS, OCTO_EYES_X, PEARL, BUG, TOWER, DRONE, APPLE, MINE, CORAL, JELLY } = KIRPI_RUNNER_SPRITES;
     const BODY_ROWS = KIRPI_RUNNER_SPRITES.bodyRows;
 
     let colors = {};
@@ -32,7 +35,7 @@ const KirpiRunner = (() => {
     // Game state
     let state = 'ready'; // ready | play | dead
     let rafId = null, lastTime = null;
-    let speed, score, best, distance, gapLeft, frame, deathT, shakeT, nextMilestone;
+    let speed = 0, score = 0, best = 0, distance = 0, gapLeft = 0, frame = 0, deathT = 0, shakeT = 0, nextMilestone = 100;
     let kirpi, entities, particles, popups, stars, hills, hillOffset, groundOffset;
     let holding = false, bufferT = 0;
 
@@ -60,11 +63,11 @@ const KirpiRunner = (() => {
     }
 
     function loadBest() {
-        try { return parseInt(localStorage.getItem(BEST_KEY), 10) || 0; } catch (e) { return 0; }
+        try { return parseInt(localStorage.getItem(bestKey()), 10) || 0; } catch (e) { return 0; }
     }
 
     function saveBest(value) {
-        try { localStorage.setItem(BEST_KEY, String(value)); } catch (e) { /* private mode */ }
+        try { localStorage.setItem(bestKey(), String(value)); } catch (e) { /* private mode */ }
     }
 
     function rand(min, max) {
@@ -163,7 +166,7 @@ const KirpiRunner = (() => {
         } else if (roll < 0.55) {
             e = { kind: 'bug', x: W + 4, y: GROUND - 12, w: 16, h: 12, label: 'game.label.bug' };
         } else if (roll < 0.8) {
-            e = { kind: 'tower', x: W + 4, y: GROUND - 24, w: 10, h: 24, label: 'game.label.bug' };
+            e = { kind: 'tower', x: W + 4, y: GROUND - 24, w: 10, h: 24, label: 'game.label.tower' };
         } else {
             e = { kind: 'bugs', x: W + 4, y: GROUND - 12, w: 34, h: 12, label: 'game.label.bug', count: 2 };
         }
@@ -222,6 +225,7 @@ const KirpiRunner = (() => {
         bufferT = 0;
         burst(kirpi.x + 12, kirpi.y + kirpi.h, colors.mascotBody, 8, 1.3);
         burst(kirpi.x + 12, kirpi.y + kirpi.h, colors.vision, 5, 1.0);
+        updateHud();
     }
 
     // -----------------------------------------------------------------------
@@ -356,9 +360,16 @@ const KirpiRunner = (() => {
         shakeT = prefersReducedMotion() ? 0 : 18;
         kirpi.vy = -3.2;
         kirpi.onGround = false;
-        // A few quills fly off
-        burst(kirpi.x + 15, kirpi.y + 4, colors.accent, 12, 1.6);
-        burst(kirpi.x + 15, kirpi.y + 8, colors.danger, 6, 1.2);
+        if (isOctopus()) {
+            // Deep-navy ink cloud + coral sparks + cyan bubbles
+            burst(kirpi.x + 15, kirpi.y + 6, colors.mascotBody, 12, 1.6);
+            burst(kirpi.x + 15, kirpi.y + 8, colors.danger, 6, 1.2);
+            burst(kirpi.x + 15, kirpi.y + 4, colors.vision, 5, 1.1);
+        } else {
+            // A few quills fly off
+            burst(kirpi.x + 15, kirpi.y + 4, colors.accent, 12, 1.6);
+            burst(kirpi.x + 15, kirpi.y + 8, colors.danger, 6, 1.2);
+        }
     }
 
     // -----------------------------------------------------------------------
@@ -410,13 +421,23 @@ const KirpiRunner = (() => {
                 }
                 continue;
             }
-            if (e.kind === 'bug') drawSprite(BUG, e.x, e.y, 2, colors.danger);
-            if (e.kind === 'bugs') {
-                drawSprite(BUG, e.x, e.y, 2, colors.danger);
-                drawSprite(BUG, e.x + 18, e.y, 2, colors.danger);
+            if (octo) {
+                if (e.kind === 'bug') drawSprite(MINE, e.x, e.y, 2, colors.danger, colors.gold);
+                if (e.kind === 'bugs') {
+                    drawSprite(MINE, e.x, e.y, 2, colors.danger, colors.gold);
+                    drawSprite(MINE, e.x + 18, e.y, 2, colors.danger, colors.gold);
+                }
+                if (e.kind === 'tower') drawSprite(CORAL, e.x, e.y, 2, colors.violet, colors.danger);
+                if (e.kind === 'drone') drawSprite(JELLY[Math.floor(frame / 6) % 2], e.x, e.y, 2, colors.danger, colors.vision);
+            } else {
+                if (e.kind === 'bug') drawSprite(BUG, e.x, e.y, 2, colors.danger);
+                if (e.kind === 'bugs') {
+                    drawSprite(BUG, e.x, e.y, 2, colors.danger);
+                    drawSprite(BUG, e.x + 18, e.y, 2, colors.danger);
+                }
+                if (e.kind === 'tower') drawSprite(TOWER, e.x, e.y, 2, colors.violet);
+                if (e.kind === 'drone') drawSprite(DRONE[Math.floor(frame / 4) % 2], e.x, e.y, 2, colors.danger, colors.vision);
             }
-            if (e.kind === 'tower') drawSprite(TOWER, e.x, e.y, 2, colors.violet);
-            if (e.kind === 'drone') drawSprite(DRONE[Math.floor(frame / 4) % 2], e.x, e.y, 2, colors.danger, colors.vision);
             drawDetection(e, `${t(e.label)}${e.count ? ' x' + e.count : ''} ${e.conf}`, colors.danger);
         }
 
@@ -478,6 +499,10 @@ const KirpiRunner = (() => {
         const eyeY = Math.round(baseY + (4 - (BODY_ROWS - bodyRows.length)) * px);
         if (octo) {
             OCTO_EYES_X.forEach(ex => ctx.fillRect(Math.round(kirpi.x + ex * px), eyeY, px, blink ? 1 : px));
+            if (state === 'play' && !kirpi.onGround && kirpi.airJumps > 0) {
+                ctx.fillStyle = colors.vision;
+                ctx.fillRect(Math.round(kirpi.x + 14), Math.round(kirpi.y + kirpi.h + 1), 2, 2);
+            }
         } else {
             ctx.fillRect(Math.round(kirpi.x + EYE_X * px), eyeY, px, blink ? 1 : px);
         }
@@ -534,7 +559,9 @@ const KirpiRunner = (() => {
     }
 
     function updateHud() {
-        hud.textContent = `${t('game.best')} ${pad(Math.max(best, score))}   ${t('game.score')} ${pad(score)}`;
+        const inkReady = kirpi ? kirpi.airJumps > 0 : true;
+        const inkTag = isOctopus() ? (inkReady ? '[INK ●]   ' : '[INK ○]   ') : '';
+        hud.textContent = `${inkTag}${t('game.best')} ${pad(Math.max(best || 0, score || 0))}   ${t('game.score')} ${pad(score || 0)}`;
     }
 
     function startGame() {
@@ -707,6 +734,7 @@ const KirpiRunner = (() => {
 
     function refreshTheme() {
         readColors();
+        best = loadBest();
         refreshText();
         if (isOpen()) draw();
     }

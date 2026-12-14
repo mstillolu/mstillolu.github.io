@@ -41,7 +41,7 @@ function renderLayout() {
         footer.innerHTML = `
             <div class="container">
                 <div id="footer-contact" class="footer-links"></div>
-                <p class="footer-sign">&copy; ${new Date().getFullYear()} mstillolu <span class="footer-mascot" aria-hidden="true">${mascotSvg(18)}</span></p>
+                <p class="footer-sign">&copy; ${new Date().getFullYear()} mstillolu <span class="footer-mascots"><button type="button" class="footer-mascot-btn" data-set-mascot="kirpi" data-i18n-aria="mascot.toKirpi" data-i18n-title="mascot.badge.kirpi">${mascotSvg(18, '', 'kirpi', true)}</button><button type="button" class="footer-mascot-btn" data-set-mascot="octopus" data-i18n-aria="mascot.toOctopus" data-i18n-title="mascot.badge.octopus">${mascotSvg(18, '', 'octopus', true)}</button></span></p>
             </div>
         `;
     }
@@ -78,6 +78,16 @@ function renderLayout() {
         });
     }
 
+    document.querySelectorAll('.footer-mascot-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const targetMascot = btn.dataset.setMascot;
+            if (targetMascot && targetMascot !== getMascot()) {
+                setMascot(targetMascot, { animate: true });
+            }
+        });
+    });
+
     if (!document.getElementById('mascot-toggle')) {
         const btn = document.createElement('button');
         btn.id = 'mascot-toggle';
@@ -110,7 +120,9 @@ function syncMascotDom(animate = false) {
     const next = m === 'octopus' ? 'kirpi' : 'octopus';
 
     document.querySelectorAll('.brand-mascot').forEach(el => { el.innerHTML = mascotSvg(26, '', m); });
-    document.querySelectorAll('.footer-mascot').forEach(el => { el.innerHTML = mascotSvg(18, '', m); });
+    document.querySelectorAll('.footer-mascot-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.setMascot === m);
+    });
 
     const toggleBtn = document.getElementById('mascot-toggle');
     if (toggleBtn) {

@@ -71,7 +71,23 @@ function kirpiSvg(size, extraClass = '') {
     return mascotSvg(size, extraClass);
 }
 
-function logMascotSignature(mascot = getMascot()) {
+function logMascotSignature(mascot) {
+    if (!mascot) {
+        const kLines = ['', '', ...MASCOTS.kirpi.ascii.split('\n')];
+        const oLines = MASCOTS.octopus.ascii.split('\n');
+        const rows = Math.max(kLines.length, oLines.length);
+        const styles = [];
+        let fmt = '';
+        for (let i = 0; i < rows; i++) {
+            const k = (kLines[i] || '').padEnd(16, ' ');
+            const o = oLines[i] || '';
+            fmt += `%c${k}   %c${o}\n`;
+            styles.push(`color:${MASCOTS.kirpi.logColor}; font-family:monospace; font-size:13px; line-height:1.1;`);
+            styles.push(`color:${MASCOTS.octopus.logColor}; font-family:monospace; font-size:13px; line-height:1.1;`);
+        }
+        console.log(fmt.trimEnd(), ...styles);
+        return;
+    }
     const m = MASCOTS[mascot] || MASCOTS.kirpi;
     console.log('%c' + m.ascii, `color:${m.logColor}; font-family:monospace; font-size:14px; line-height:1.1;`);
 }

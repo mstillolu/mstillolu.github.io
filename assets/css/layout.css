@@ -135,6 +135,34 @@ footer {
   margin: 0;
 }
 
+.footer-mascots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.footer-mascot-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.42;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.footer-mascot-btn.is-active,
+.footer-mascot-btn:hover,
+.footer-mascot-btn:focus-visible {
+  opacity: 1;
+}
+
+.footer-mascot-btn:hover {
+  transform: translateY(-1px);
+}
+
 footer.flash {
   animation: footerFlash 1.2s ease-out;
 }

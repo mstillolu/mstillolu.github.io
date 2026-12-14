@@ -82,10 +82,28 @@ const KIRPI_RUNNER_SPRITES = (() => {
     const OCTO_EYES_X = [8, 11];
     const PEARL = ['.....', '.sss.', '#s###', '#####', '#####', '.###.'];
 
+    const MINE = [
+        '#..##..#',
+        '.######.',
+        '###ss###',
+        '###ss###',
+        '.######.',
+        '#..##..#',
+    ];
+    const CORAL = [
+        '..s..', 's.#..', '#.#.s', '###.#', '.####', '.###.',
+        's.##.', '####.', '.###s', '.####', '.###.', '#####',
+    ];
+    const JELLY = [
+        ['..######..', '.##ssss##.', '##########', '.#.#..#.#.'],
+        ['..######..', '.##ssss##.', '.########.', '#..#..#..#'],
+    ];
+
     return {
         KIRPI_RIGHT, KIRPI_LEGS_RIGHT, EYE_X,
         OCTO_BODY, OCTO_LEGS, OCTO_EYES_X, PEARL,
         BUG, TOWER, DRONE, APPLE,
+        MINE, CORAL, JELLY,
         bodyRows: KIRPI_BODY.length,
     };
 })();
